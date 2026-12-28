@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หลังร้าน</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#bfe0f5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="หลังร้าน">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin">
+<header class="topbar">
+  <img id="avatar" src="icon-192.png" alt="">
+  <div><h1 id="shopName">หลังร้าน</h1><p id="todayText"></p></div>
+</header>
+<main>
+  <p class="notice" id="fatal" hidden></p>
+  <p class="notice" id="offline" hidden></p>
+
+  <form id="login" class="card" hidden>
+    <h2>🐰 เข้าสู่ระบบเจ้าของร้าน</h2>
+    <label>อีเมล<input type="email" name="email" autocomplete="username" required></label>
+    <label>รหัสผ่าน<input type="password" name="password" autocomplete="current-password" required></label>
+    <p class="error" id="loginError" role="alert"></p>
+    <div class="row"><button class="btn primary">เข้าสู่ระบบ</button></div>
+    <p class="center"><a class="quiet" href="index.html">กลับไปหน้าร้าน</a></p>
+  </form>
+
+  <div id="app" hidden>
+    <section id="view-home" class="view">
+      <div class="card quick">
+        <label class="switch"><input type="checkbox" id="accepting"> เปิดรับคิว</label>
+        <label>วันว่างรับคิวถัดไป<input type="date" id="nextDate"></label>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="card progress-card">
+        <div class="ring" id="ring"><span id="ringText">0%</span></div>
+        <div><h2>ความคืบหน้ารวม</h2><p class="hint" id="progressText"></p></div>
+      </div>
+      <h2 class="title">⏰ งานใกล้กำหนดส่ง</h2>
+      <div id="upcoming" class="list"></div>
+    </section>
+
+    <section id="view-queue" class="view" hidden>
+      <input type="search" id="search" placeholder="ค้นหาชื่อ ประเภทงาน ช่องทาง รายละเอียด" aria-label="ค้นหาคิว">
+      <div class="chips" id="filters">
+        <button data-f="all">ทั้งหมด</button><button data-f="waiting">รอคิว</button><button data-f="doing">กำลังทำ</button><button data-f="done">เสร็จแล้ว</button><button data-f="urgent">คิวด่วน</button><button data-f="late">เลยกำหนด</button>
+      </div>
+      <p class="hint">ลูกศร ▲▼ ใช้จัดลำดับ (แสดงเมื่อเลือก "ทั้งหมด" และไม่ได้ค้นหา)</p>
+      <div id="queueList" class="list"></div>
+    </section>
+
+    <section id="view-calendar" class="view" hidden>
+      <div class="card">
+        <div class="cal-head"><button id="prevMonth" aria-label="เดือนก่อน">‹</button><h2 id="monthLabel"></h2><button id="nextMonth" aria-label="เดือนถัดไป">›</button></div>
+        <div class="cal-grid cal-week"><span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p class="legend"><i class="dot start"></i>เริ่มงาน <i class="dot due"></i>กำหนดส่ง <i class="dot urgent"></i>ด่วน</p>
+      </div>
+      <h2 class="title" id="dayLabel"></h2>
+      <div id="dayList" class="list"></div>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <form class="card" id="shopForm">
+        <h2>🌼 หน้าร้านของฉัน</h2>
+        <label>ชื่อร้าน<input name="name" maxlength="40" required></label>
+        <label>ข้อความต้อนรับ<textarea name="welcome" maxlength="200" rows="3"></textarea></label>
+        <label>ลิงก์ Facebook<input name="facebook" type="url" placeholder="https://facebook.com/ชื่อเพจ"></label>
+        <label>ลิงก์ LINE<input name="line" type="url" placeholder="https://line.me/ti/p/~ไอดี"></label>
+        <label>ลิงก์ Instagram<input name="instagram" type="url" placeholder="https://instagram.com/ชื่อบัญชี"></label>
+        <div class="row"><button class="btn primary">บันทึก</button></div>
+      </form>
+      <div class="card">
+        <h2>🎨 ธีมและรูปภาพ</h2>
+        <div class="swatches" id="swatches"></div>
+        <label class="inline">เลือกสีเอง<input type="color" id="color"></label>
+        <div class="row">
+          <label class="btn soft">เปลี่ยนภาพปก<input type="file" id="coverFile" accept="image/*" hidden></label>
+          <label class="btn soft">เปลี่ยนรูปโปรไฟล์<input type="file" id="avatarFile" accept="image/*" hidden></label>
+        </div>
+        <div class="row"><button class="btn" id="resetImages">ใช้ภาพเริ่มต้น</button></div>
+      </div>
+      <div class="card">
+        <h2>🔗 หน้าร้านสำหรับลูกค้า</h2>
+        <div class="row"><a class="btn soft" href="index.html">เปิดดูหน้าร้าน</a><button class="btn" id="copyLink">คัดลอกลิงก์</button></div>
+      </div>
+      <div class="card">
+        <h2>📦 สำรองข้อมูล</h2>
+        <p class="hint">ไฟล์สำรองมีข้อมูลลูกค้า ควรเก็บในที่ส่วนตัว</p>
+        <div class="row">
+          <button class="btn primary" id="backupBtn">ดาวน์โหลดไฟล์สำรอง</button>
+          <label class="btn soft">กู้คืนจากไฟล์<input type="file" id="restoreFile" accept=".json,application/json" hidden></label>
+        </div>
+        <div class="row"><button class="btn soft" id="importLocal" hidden>นำเข้าคิวจากแอปเวอร์ชันเดิมในเครื่องนี้</button></div>
+        <div class="row"><button class="btn danger" id="clearBtn">ลบคิวทั้งหมด</button></div>
+        <div class="row"><button class="btn" id="logout">ออกจากระบบ</button></div>
+      </div>
+    </section>
+
+    <button class="fab" id="addBtn" aria-label="เพิ่มคิวใหม่">＋</button>
+    <nav id="nav">
+      <button data-v="home" class="on"><b>🏠</b>สรุป</button>
+      <button data-v="queue"><b>📋</b>คิวงาน</button>
+      <button data-v="calendar"><b>📅</b>ปฏิทิน</button>
+      <button data-v="settings"><b>⚙️</b>ตั้งค่า</button>
+    </nav>
+  </div>
+</main>
+
+<dialog id="dialog">
+  <form id="form" novalidate>
+    <div class="form-head"><h2 id="formTitle">เพิ่มคิวใหม่</h2><button type="button" id="closeBtn" aria-label="ปิด">✕</button></div>
+    <fieldset>
+      <legend>🌸 ลูกค้าเห็นบนหน้าร้าน</legend>
+      <label>ชื่อแสดงผล (เว้นว่าง = ใช้รหัสคิว)<input name="alias" maxlength="40" autocomplete="off" placeholder="เช่น คุณ ม."></label>
+      <label>ประเภทงาน *<input name="type" maxlength="60" list="types" autocomplete="off"></label>
+      <datalist id="types"></datalist>
+      <label class="switch"><input type="checkbox" name="visible"> แสดงคิวนี้บนหน้าร้าน</label>
+      <p class="hint">กำหนดส่ง สถานะ และความคืบหน้าด้านล่างจะแสดงด้วย</p>
+    </fieldset>
+    <fieldset>
+      <legend>🔒 เฉพาะเจ้าของร้าน</legend>
+      <label>ชื่อลูกค้า *<input name="name" maxlength="80" autocomplete="off"></label>
+      <div class="two">
+        <label>ช่องทางติดต่อ<select name="channel"><option>LINE</option><option>Facebook</option><option>Instagram</option><option>โทรศัพท์</option><option>อีเมล</option><option>อื่นๆ</option></select></label>
+        <label>ไอดี / เบอร์<input name="contact" maxlength="100" autocomplete="off"></label>
+      </div>
+      <label>รายละเอียดงาน<textarea name="details" rows="3" maxlength="2000"></textarea></label>
+      <label>บันทึกภายใน<textarea name="note" rows="2" maxlength="2000"></textarea></label>
+    </fieldset>
+    <div class="two">
+      <label>วันเริ่มงาน<input type="date" name="start_date"></label>
+      <label>กำหนดส่ง<input type="date" name="due"></label>
+    </div>
+    <label>สถานะ<select name="status"><option value="waiting">รอคิว</option><option value="doing">กำลังทำ</option><option value="done">เสร็จแล้ว</option></select></label>
+    <label>ความคืบหน้า <output id="progOut">0%</output><input type="range" name="progress" min="0" max="100" step="5"></label>
+    <label class="switch"><input type="checkbox" name="urgent"> ⚡ คิวด่วน</label>
+    <p class="error" id="formError" role="alert"></p>
+    <div class="row"><button type="button" class="btn danger" id="deleteBtn">ลบคิว</button><button class="btn primary" id="saveBtn">บันทึก</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

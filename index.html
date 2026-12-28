@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เช็กคิวงาน</title>
+<meta name="theme-color" content="#bfe0f5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="เช็กคิว">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="store">
+<header class="hero">
+  <img class="cover-img" id="cover" src="cover.svg" alt="ภาพปกร้าน">
+  <div class="profile">
+    <img id="avatar" src="icon-192.png" alt="รูปโปรไฟล์ร้าน">
+    <h1 id="shopName">เช็กคิวงาน</h1>
+    <p id="welcome"></p>
+    <p class="pill" id="openState" hidden></p>
+  </div>
+</header>
+<main>
+  <p class="notice" id="fatal" hidden></p>
+  <div id="content" hidden>
+    <div class="stats">
+      <div class="stat yellow"><span>🗓️ คิวว่างถัดไป</span><strong id="nextDate" class="date"></strong></div>
+      <div class="stat lilac"><span>🌷 คิวที่รออยู่</span><strong id="waiting"></strong></div>
+    </div>
+    <div class="card progress-card">
+      <div class="ring" id="ring"><span id="ringText"></span></div>
+      <div><h2>ความคืบหน้าของงาน ⭐</h2><p class="hint">เฉลี่ยจากคิวที่แสดงบนหน้าร้าน</p></div>
+    </div>
+    <div class="contacts" id="contacts"></div>
+    <h2 class="title">✏️ รายการคิว</h2>
+    <input type="search" id="search" placeholder="ค้นหารหัสคิว ชื่อ หรือประเภทงาน" aria-label="ค้นหาคิว">
+    <div class="chips" id="filters">
+      <button data-f="all" class="on">ทั้งหมด</button><button data-f="waiting">รอคิว</button><button data-f="doing">กำลังทำ</button><button data-f="done">เสร็จแล้ว</button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+  <p class="hint center" id="updated">กำลังโหลด…</p>
+  <p class="center"><a class="quiet" href="admin.html">สำหรับเจ้าของร้าน</a></p>
+</main>
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script src="store.js"></script>
+</body>
+</html>
